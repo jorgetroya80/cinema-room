@@ -6,4 +6,10 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 data class CinemaProperties(
     val rows: Int,
     val columns: Int,
-)
+    val statsPassword: String
+) {
+    init {
+        require(statsPassword.isNotBlank()) { "cinema.stats-password must not be blank" }
+    }
+}
+

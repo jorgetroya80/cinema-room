@@ -8,3 +8,6 @@ class SeatOutOfBoundsException :
 
 class WrongTokenException :
     RuntimeException("Wrong token!")
+
+class WrongPasswordException :
+    RuntimeException("The password is wrong!")

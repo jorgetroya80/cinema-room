@@ -2,8 +2,10 @@ package org.example.cinema.service
 
 import org.example.cinema.config.CinemaProperties
 import org.example.cinema.dto.PurchaseResponse
+import org.example.cinema.dto.StatsResponse
 import org.example.cinema.exception.SeatAlreadyPurchasedException
 import org.example.cinema.exception.SeatOutOfBoundsException
+import org.example.cinema.exception.WrongPasswordException
 import org.example.cinema.exception.WrongTokenException
 import org.example.cinema.model.Seat
 import org.springframework.stereotype.Service
@@ -46,6 +48,17 @@ class CinemaService(private val properties: CinemaProperties) {
         val seat = tickets.remove(token) ?: throw WrongTokenException()
         purchased.remove(seat)
         return seat
+    }
+
+    fun stats(password: String): StatsResponse {
+        if (password != properties.statsPassword) {
+            throw WrongPasswordException()
+        }
+        return StatsResponse(
+            currentIncome = purchased.sumOf { it.price },
+            numberOfAvailableSeats = seats.size - purchased.size,
+            numberOfPurchasedTickets = purchased.size,
+        )
     }
 
     private fun priceFor(row: Int): Int = if (row <= 4) 10 else 8
