@@ -25,9 +25,10 @@ class PurchaseControllerTest(@Autowired private val mockMvc: MockMvc) {
     fun `purchase front row seat cost 10`() {
         purchase(3, 4).andExpect {
             status { isOk() }
-            jsonPath("$.row") { value(3) }
-            jsonPath("$.column") { value(4) }
-            jsonPath("$.price") { value(10) }
+            jsonPath("$.token") { exists() }
+            jsonPath("$.ticket.row") { value(3) }
+            jsonPath("$.ticket.column") { value(4) }
+            jsonPath("$.ticket.price") { value(10) }
         }
     }
 
@@ -35,7 +36,7 @@ class PurchaseControllerTest(@Autowired private val mockMvc: MockMvc) {
     fun `purchase back row seat costs 8`() {
         purchase(5, 7).andExpect {
             status { isOk() }
-            jsonPath("$.price") { value(8) }
+            jsonPath("$.ticket.price") { value(8) }
         }
     }
 

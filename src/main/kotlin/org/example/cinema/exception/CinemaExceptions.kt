@@ -5,3 +5,6 @@ class SeatAlreadyPurchasedException :
 
 class SeatOutOfBoundsException :
     RuntimeException("The number of a row or a column is out of bounds!")
+
+class WrongTokenException :
+    RuntimeException("Wrong token!")
