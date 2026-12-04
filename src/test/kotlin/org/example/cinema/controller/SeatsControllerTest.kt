@@ -24,7 +24,8 @@ class SeatsControllerTest(@Autowired private val mockMvc: MockMvc) {
             jsonPath("$.available_seats[1].column") { value(2) }
             jsonPath("$.available_seats[80].row") { value(9) }
             jsonPath("$.available_seats[80].column") { value(9) }
-
+            jsonPath("$.available_seats[0].price") { value(10) }
+            jsonPath("$.available_seats[80].price") { value(8) }
         }
     }
 }
